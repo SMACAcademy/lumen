@@ -7,10 +7,36 @@ import "./globals.css";
 /** One display face, self-hosted by Next: titles, big numbers, buttons. */
 const outfit = Outfit({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-outfit", display: "swap" });
 
+const description =
+  "Maths, physics and chemistry you can touch: predict, experiment and discover the laws yourself. Class 6 to 12, as far as JEE and NEET.";
+
+/** The card shown when a link to Lumen is shared (design source: docs/brand/social-card.html). */
+const shareImage = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Lumen: step inside the science world. Maths, physics and chemistry you can touch, class 6 to 12.",
+};
+
 export const metadata: Metadata = {
+  // Share-card URLs must be absolute; the base path (/lumen) is part of the base.
+  metadataBase: new URL("https://smacacademy.github.io/lumen/"),
   title: { default: "Lumen — the science world", template: "%s · Lumen" },
-  description:
-    "Maths, physics and chemistry you can touch: predict, experiment and discover the laws yourself. Class 6 to 12, as far as JEE and NEET.",
+  description,
+  openGraph: {
+    type: "website",
+    siteName: "Lumen",
+    title: "Lumen — step inside the science world",
+    description,
+    locale: "en_IN",
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Lumen — step inside the science world",
+    description,
+    images: [shareImage],
+  },
 };
 
 export const viewport: Viewport = {
